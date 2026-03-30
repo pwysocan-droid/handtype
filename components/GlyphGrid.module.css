@@ -1,0 +1,126 @@
+/* GlyphGrid.module.css */
+
+.root { display: flex; flex-direction: column; }
+
+.head {
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--ink);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.label {
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--dim);
+}
+
+.count {
+  font-size: 9px;
+  color: var(--acc);
+  letter-spacing: 0.08em;
+}
+
+.grid {
+  padding: 12px 14px;
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 4px;
+  flex: 1;
+}
+
+.cell {
+  border: 1px solid rgba(10, 10, 8, 0.2);
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--cond);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  position: relative;
+  background: white;
+  transition: border-color 0.1s;
+  color: var(--ink);
+  padding: 0;
+}
+
+.cell:hover { border-color: var(--ink); }
+
+.missing {
+  background: var(--bg);
+  opacity: 0.4;
+  cursor: pointer;
+}
+
+.missing:hover {
+  opacity: 0.7;
+  border-color: var(--ink);
+}
+
+.detected { background: white; }
+
+.synthesized { background: #fff8f7; }
+
+.selected {
+  border: 1.5px solid var(--acc) !important;
+  opacity: 1;
+}
+
+.char { font-size: 13px; line-height: 1; }
+
+.uploadHint {
+  position: absolute;
+  bottom: 1px;
+  right: 3px;
+  font-size: 8px;
+  color: var(--dim);
+  line-height: 1;
+}
+
+.badge {
+  position: absolute;
+  bottom: 1px;
+  right: 2px;
+  font-family: var(--mono);
+  font-size: 5px;
+  text-transform: uppercase;
+  color: var(--dim);
+  letter-spacing: 0;
+}
+
+.selected .badge { color: var(--acc); }
+.synthesized .badge { color: var(--acc); opacity: 0.6; }
+
+.legend {
+  padding: 8px 14px;
+  border-top: 1px solid var(--ink);
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--dim);
+}
+
+.legendDot {
+  width: 6px;
+  height: 6px;
+  border: 1px solid rgba(10, 10, 8, 0.3);
+  border-radius: 50%;
+}
+
+.legendDot.detected { background: white; }
+.legendDot.synthesized { background: #fff0ee; border-color: var(--acc); opacity: 0.6; }
+.legendDot.missing { background: var(--bg); opacity: 0.4; }

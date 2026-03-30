@@ -1,0 +1,136 @@
+/* Upload.module.css */
+
+.root { display: flex; flex-direction: column; }
+
+.secHead {
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--ink);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.secLabel {
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--dim);
+}
+
+.dropzone {
+  margin: 16px;
+  border: 1px dashed var(--dim);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 24px 16px;
+  cursor: pointer;
+  transition: border-color 0.15s;
+  min-height: 140px;
+  position: relative;
+  overflow: hidden;
+}
+
+.dropzone:hover { border-color: var(--ink); }
+.dropzone.dragging { border-color: var(--acc); border-style: solid; }
+.dropzone.hasPreview { padding: 0; border-style: solid; }
+
+.instructions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: var(--dim);
+}
+
+.instructionPrimary {
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--ink);
+  margin-top: 4px;
+}
+
+.instructionSub {
+  font-size: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--dim);
+}
+
+.specs {
+  display: flex;
+  gap: 6px;
+  font-size: 8px;
+  color: var(--dim);
+  margin-top: 4px;
+  opacity: 0.7;
+}
+
+.preview {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.processing {
+  position: absolute;
+  inset: 0;
+  background: rgba(244, 242, 236, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--acc);
+}
+
+.processingDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--acc);
+  animation: pulse 1s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.2; }
+}
+
+/* Guidelines */
+
+.guidelines { border-top: 1px solid var(--ink); }
+
+.guideHead {
+  padding: 8px 14px;
+  border-bottom: 1px solid rgba(10, 10, 8, 0.12);
+}
+
+.guideGrid {
+  display: flex;
+  flex-direction: column;
+}
+
+.guideItem {
+  padding: 8px 14px;
+  border-bottom: 1px solid rgba(10, 10, 8, 0.08);
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 9px;
+  color: var(--dim);
+  line-height: 1.4;
+}
+
+.guideNum {
+  font-size: 8px;
+  color: var(--acc);
+  flex-shrink: 0;
+  margin-top: 1px;
+}

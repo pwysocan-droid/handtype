@@ -1,0 +1,103 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Barlow+Condensed:wght@400;500;600;700&display=swap');
+
+/* ─── ECAL Design Tokens ──────────────────────────────────────────────────── */
+
+:root {
+  --bg:     #F4F2EC;
+  --ink:    #0A0A08;
+  --acc:    #E8280A;
+  --dim:    #888880;
+  --rule:   #0A0A08;
+
+  --mono:   'IBM Plex Mono', monospace;
+  --cond:   'Barlow Condensed', 'IBM Plex Mono', monospace;
+
+  /* Spacing */
+  --unit:   8px;
+  --pad-sm: 10px;
+  --pad-md: 16px;
+  --pad-lg: 24px;
+}
+
+/* ─── Reset ───────────────────────────────────────────────────────────────── */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── Slider — global (used across Controls, page) ───────────────────────── */
+
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 2px;
+  background: transparent;
+  cursor: pointer;
+  outline: none;
+  position: relative;
+}
+
+input[type='range']::-webkit-slider-runnable-track {
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    var(--ink) var(--pct, 50%),
+    rgba(10, 10, 8, 0.18) var(--pct, 50%)
+  );
+}
+
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 3px;
+  height: 16px;
+  background: var(--ink);
+  border-radius: 0;
+  margin-top: -7.5px;
+  cursor: ew-resize;
+  transition: background 0.1s, box-shadow 0.1s;
+}
+
+input[type='range']:hover::-webkit-slider-thumb {
+  background: var(--acc);
+}
+
+input[type='range']:active::-webkit-slider-thumb {
+  background: var(--acc);
+  box-shadow: 0 0 0 4px rgba(232, 40, 10, 0.15);
+}
+
+input[type='range']::-moz-range-track {
+  height: 1px;
+  background: rgba(10, 10, 8, 0.18);
+}
+
+input[type='range']::-moz-range-progress {
+  height: 1px;
+  background: var(--ink);
+}
+
+input[type='range']::-moz-range-thumb {
+  width: 3px;
+  height: 16px;
+  background: var(--ink);
+  border: none;
+  border-radius: 0;
+  cursor: ew-resize;
+  transition: background 0.1s;
+}
+
+input[type='range']:hover::-moz-range-thumb {
+  background: var(--acc);
+}
